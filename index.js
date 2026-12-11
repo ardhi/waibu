@@ -436,7 +436,7 @@ async function factory (pkgName) {
       const cfg = plugin.config ?? {}
       let info = {}
       const neg = name[0] === '!'
-      if (name.startsWith('mailto:') || name.startsWith('tel:')) return name
+      if (name.startsWith('mailto:') || name.startsWith('tel:') || name.startsWith('http:') || name.startsWith('https:')) return name
       if (neg) name = name.slice(1)
       if (name.slice(0, 2) === ':/') name = ns + name
       if (['%', '.', '/', '?', '#'].includes(name[0]) || name.slice(1, 2) === ':') info.path = name

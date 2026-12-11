@@ -1,5 +1,9 @@
 # Changes
 
+## 2026-12-12
+
+- [2.32.7] Bug fix in `routePath()`
+
 ## 2026-11-22
 
 - [2.32.5] Bug fix in `build-locals.js`
