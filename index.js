@@ -578,8 +578,14 @@ async function factory (pkgName) {
       const paths = path.replaceAll('/', '.').split('.')
       if (paths[0] === '') paths.shift()
       path = paths.join('.')
-      const cfgValue = get(this.app, `${ns}.config.${path}`, defValue)
-      const reqValue = get(req, `site.setting.${ns}.${path}`, defValue)
+      let darkPath = path
+      if (req.darkMode) {
+        const [prefix, ...rest] = paths
+        rest.unshift('_dark')
+        darkPath = [prefix, ...rest].join('.')
+      }
+      const cfgValue = get(this.app, `${ns}.config.${darkPath}`, get(this.app, `${ns}.config.${path}`, defValue))
+      const reqValue = get(req, `site.setting.${ns}.${darkPath}`, get(req, `site.setting.${ns}.${path}`, defValue))
       if (isPlainObject(cfgValue)) return defaultsDeep({}, reqValue, cfgValue)
       if (isArray(cfgValue)) return reqValue.length > 0 ? reqValue : cfgValue
       return reqValue ?? cfgValue ?? defValue

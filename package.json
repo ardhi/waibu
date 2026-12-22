@@ -1,6 +1,6 @@
 {
   "name": "waibu",
-  "version": "2.32.7",
+  "version": "2.33.0",
   "description": "Web Framework for Bajo",
   "main": "index.js",
   "scripts": {
